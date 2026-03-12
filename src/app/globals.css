@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4efe7;
+  --surface: #fffaf3;
+  --foreground: #11151f;
+  --muted: #69707e;
+  --line: rgba(17, 21, 31, 0.1);
+  --brand: #12736a;
+  --brand-soft: #d8efe7;
+  --accent: #ff8c42;
+  --accent-soft: #fff0e3;
+  --card-shadow: 0 24px 80px rgba(8, 20, 26, 0.11);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-sora);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(18, 115, 106, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(255, 140, 66, 0.13), transparent 24%),
+    linear-gradient(180deg, #fffaf3 0%, #f4efe7 45%, #efe7db 100%);
+  font-family: var(--font-manrope), sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(18, 115, 106, 0.18);
+  color: var(--foreground);
 }

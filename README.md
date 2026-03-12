@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OpportunityOS
+
+OpportunityOS is an open-source web application for discovering, qualifying,
+and tracking scholarships, internships, fellowships, and challenge programs in
+one workspace.
+
+It combines:
+- a public opportunity explorer backed by real listings
+- a personalized dashboard and tracker
+- a coach workflow that can use either a live AI agent or the built-in catalog engine
+
+## What It Does
+
+- Curates a live opportunity catalog with official apply links and verified deadline labels
+- Lets authenticated users save opportunities and move them through a tracker pipeline
+- Persists workspace state with Clerk, Neon, and Drizzle
+- Applies per-user rate limiting to the coach API with Upstash Redis
+- Supports a live AI coach integration through `DO_AGENT_ENDPOINT` and `DO_AGENT_API_KEY`
+
+## Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Clerk
+- Neon Postgres
+- Drizzle ORM
+- Upstash Redis
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a local environment file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Start the dev server:
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run checks:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm lint
+pnpm build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment Variables
 
-## Deploy on Vercel
+See [.env.example](./.env.example).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Required for auth:
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+- `CLERK_SECRET_KEY`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Required for persistence:
+- `DATABASE_URL`
+
+Required for rate limiting:
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+
+Optional for live AI:
+- `DO_AGENT_ENDPOINT`
+- `DO_AGENT_API_KEY`
+
+If the AI credentials are not configured or are invalid, the coach falls back
+to the internal catalog-ranking engine instead of failing the product flow.
+
+## Database
+
+Generate a migration:
+
+```bash
+pnpm db:generate
+```
+
+Push schema changes:
+
+```bash
+pnpm db:push
+```
+
+Open Drizzle Studio:
+
+```bash
+pnpm db:studio
+```
+
+## Open Source Notes
+
+- Do not commit `.env`, `.env.local`, or any secret values.
+- The repo is structured to run locally without requiring production deployment changes.
+- Public product UI does not depend on vendor branding.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](./LICENSE).
